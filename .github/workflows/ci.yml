@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ML deps
+        run: |
+          pip install -r ml/requirements.txt
+          pip install pytest pytest-cov
+
+      - name: Run ML tests
+        run: |
+          pytest tests/ -v --cov=ml --cov-report=xml
+
+      - name: Check ML code style
+        run: |
+          pip install ruff
+          ruff check ml/ --select=E,F,W,I --ignore=E501
+
+      - name: Install API deps
+        run: |
+          pip install -r api/requirements.txt
+
+      - name: Check API code style
+        run: |
+          ruff check api/ --select=E,F,W,I --ignore=E501
+
+  build-api:
+    needs: lint-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API Docker image
+        run: docker build -t crop-intelligence-api .
+      - name: Test API starts
+        run: |
+          docker run -d --name api -p 8000:8000 crop-intelligence-api
+          sleep 10
+          curl -f http://localhost:8000/health
+          docker stop api
+
+  build-web:
+    needs: lint-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install web deps
+        run: |
+          cd web && npm ci
+      - name: Build web
+        run: |
+          cd web && npm run build
+      - name: Build web Docker image
+        run: docker build -t crop-intelligence-web -f web/Dockerfile.web web/
+
+  docker-compose:
+    needs: [build-api, build-web]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start stack
+        run: docker-compose up -d
+      - name: Health checks
+        run: |
+          sleep 15
+          curl -f http://localhost:8000/health
+          curl -f http://localhost:3000
+      - name: Shutdown
+        run: docker-compose down
