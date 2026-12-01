@@ -97,6 +97,54 @@ grape_downy_mildew:
   en: "Mancozeb 75% WP @ 2.5 g/L preventive. Curative: cymoxanil 8% + mancozeb 64% WP @ 2.5 g/L or mandipropamid 23.4% SC @ 0.8 ml/L."
   hi: "मैंकोजेब 75% WP @ 2.5 ग्राम/लीटर रोकथाम। उपचार: साइमॉक्सानिल 8% + मैंकोजेब 64% WP @ 2.5 ग्राम/लीटर या मैंडिप्रोपामाइड 23.4% SC @ 0.8 मिली/लीटर।"
 
+pepper_bell_bacterial_spot:
+  en: "Spray copper hydroxide 77% WP @ 2 g/L or streptocycline 100 ppm + copper oxychloride 50% WP @ 2.5 g/L. Avoid overhead irrigation and use disease-free seed."
+  hi: "कॉपर हाइड्रॉक्साइड 77% WP @ 2 ग्राम/लीटर या स्ट्रेप्टोसाइक्लिन + कॉपर ऑक्सीक्लोराइड 50% WP @ 2.5 ग्राम/लीटर छिड़कें। ऊपर से सिंचाई न करें और रोग-मुक्त बीज उपयोग करें।"
+
+pepper_bell_healthy:
+  en: "Plant appears healthy. Continue balanced irrigation, weed control, and weekly leaf inspection."
+  hi: "पौधा स्वस्थ दिखता है। संतुलित सिंचाई, खरपतवार नियंत्रण और साप्ताहिक पत्ती जांच जारी रखें।"
+
+potato_early_blight:
+  en: "Spray mancozeb 75% WP @ 2.5 g/L or chlorothalonil 75% WP @ 2 g/L at first spots. Repeat every 10-14 days and rotate crops."
+  hi: "पहले धब्बों पर मैंकोजेब 75% WP @ 2.5 ग्राम/लीटर या क्लोरोथैलोनिल 75% WP @ 2 ग्राम/लीटर छिड़कें। 10-14 दिन में दोहराएं और फसल चक्र अपनाएं।"
+
+potato_healthy:
+  en: "Plant appears healthy. Maintain proper hilling, drainage, and monitor lower leaves for blight during humid weather."
+  hi: "पौधा स्वस्थ दिखता है। उचित मिट्टी चढ़ाई, जल निकासी बनाए रखें और नमी में निचली पत्तियों की जांच करें।"
+
+tomato_bacterial_spot:
+  en: "Apply copper hydroxide 77% WP @ 2 g/L + mancozeb 75% WP @ 2 g/L every 7-10 days. Remove infected leaves and avoid working in wet foliage."
+  hi: "हर 7-10 दिन में कॉपर हाइड्रॉक्साइड 77% WP @ 2 ग्राम/लीटर + मैंकोजेब 75% WP @ 2 ग्राम/लीटर छिड़कें। संक्रमित पत्तियां हटाएं और गीली फसल में काम न करें।"
+
+tomato_healthy:
+  en: "Plant appears healthy. Keep steady drip irrigation, stake plants for airflow, and inspect undersides of leaves weekly."
+  hi: "पौधा स्वस्थ दिखता है। नियमित सिंचाई रखें, हवा के लिए पौधे बांधें और साप्ताहिक पत्तियों के नीचे जांच करें।"
+
+tomato_leaf_mold:
+  en: "Improve ventilation and reduce humidity. Spray chlorothalonil 75% WP @ 2 g/L or azoxystrobin 23% SC @ 0.5 ml/L. Remove badly affected lower leaves."
+  hi: "हवा का प्रवाह बढ़ाएं और नमी कम करें। क्लोरोथैलोनिल 75% WP @ 2 ग्राम/लीटर या एज़ॉक्सीस्ट्रोबिन 23% SC @ 0.5 मिली/लीटर छिड़कें। अधिक संक्रमित निचली पत्तियां हटाएं।"
+
+tomato_septoria_leaf_spot:
+  en: "Remove infected lower leaves and mulch soil to prevent splash. Spray mancozeb 75% WP @ 2.5 g/L or chlorothalonil 75% WP @ 2 g/L every 7-10 days."
+  hi: "संक्रमित निचली पत्तियां हटाएं और मिट्टी पर मल्च लगाएं। हर 7-10 दिन में मैंकोजेब 75% WP @ 2.5 ग्राम/लीटर या क्लोरोथैलोनिल 75% WP @ 2 ग्राम/लीटर छिड़कें।"
+
+tomato_spider_mites_two_spotted_spider_mite:
+  en: "Spray spiromesifen 22.9% SC @ 0.8 ml/L or abamectin 1.9% EC @ 0.5 ml/L targeting leaf undersides. Avoid dusty dry stress; irrigate adequately."
+  hi: "पत्तियों के निचले हिस्से पर स्पाइरोमेसिफेन 22.9% SC @ 0.8 मिली/लीटर या एबामेक्टिन 1.9% EC @ 0.5 मिली/लीटर छिड़कें। सूखे के तनाव से बचाएं और पर्याप्त सिंचाई करें।"
+
+tomato_target_spot:
+  en: "Spray azoxystrobin 23% SC @ 0.5 ml/L or difenoconazole 25% EC @ 0.5 ml/L at early lesions. Prune dense lower foliage for airflow."
+  hi: "शुरुआती धब्बों पर एज़ॉक्सीस्ट्रोबिन 23% SC @ 0.5 मिली/लीटर या डिफेनोकोनाज़ोल 25% EC @ 0.5 मिली/लीटर छिड़कें। हवा के लिए घनी निचली पत्तियां छांटें।"
+
+tomato_tomato_mosaic_virus:
+  en: "No chemical cure. Uproot and destroy infected plants immediately. Wash hands and tools with soap/milk solution; control weeds and avoid tobacco contact."
+  hi: "कोई रासायनिक इलाज नहीं। संक्रमित पौधों को तुरंत उखाड़कर नष्ट करें। हाथ और औजार साबुन से धोएं; खरपतवार हटाएं और तंबाकू के संपर्क से बचें।"
+
+tomato_tomato_yellowleaf_curl_virus:
+  en: "Control whitefly vectors with thiamethoxam 25% WG @ 0.2 g/L or cyantraniliprole 10% OD @ 0.6 ml/L. Rogue early infected plants and use reflective mulch."
+  hi: "सफेद मक्खी नियंत्रण के लिए थायमेथोक्सम 25% WG @ 0.2 ग्राम/लीटर या सायनट्रानिलिप्रोल 10% OD @ 0.6 मिली/लीटर छिड़कें। शुरुआती संक्रमित पौधे हटाएं और परावर्तक मल्च उपयोग करें।"
+
 default:
   en: "Consult local Krishi Vigyan Kendra or extension officer for region-specific advice. Send photo to nearest agricultural university."
   hi: "स्थानीय कृषि विज्ञान केंद्र या प्रसार अधिकारी से क्षेत्र-विशेष सलाह लें। निकटतम कृषि विश्वविद्यालय को फोटो भेजें।"

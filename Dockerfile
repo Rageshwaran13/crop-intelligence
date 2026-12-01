@@ -30,6 +30,7 @@ COPY --from=builder /root/.local /root/.local
 ENV PATH=/root/.local/bin:$PATH
 
 COPY api/ ./api/
+COPY ml/__init__.py ml/infer.py ./ml/
 COPY ml/assets/ ./ml/assets/
 
 RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app

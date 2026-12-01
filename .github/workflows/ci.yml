@@ -77,7 +77,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Start stack
-        run: docker-compose up -d
+        run: |
+          cp -n api/.env.example api/.env || true
+          docker-compose up -d
       - name: Health checks
         run: |
           sleep 15

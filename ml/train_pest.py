@@ -2,20 +2,24 @@
 Pest Detector Training — YOLOv8 on IP102
 Detects 20 major crop pests with bounding boxes
 """
-import os
-from ultralytics import YOLO
+import shutil
 from pathlib import Path
 
+import torch
+from ultralytics import YOLO
+
+ML_DIR = Path(__file__).resolve().parent
+
 CONFIG = {
-    "data_yaml": "data/ip102/data.yaml",
+    "data_yaml": str(ML_DIR / "data" / "ip102_yolo" / "data.yaml"),
     "model": "yolov8n.pt",  # nano for edge deployment
     "epochs": 50,
     "imgsz": 640,
     "batch": 16,
     "lr0": 1e-3,
     "weight_decay": 5e-4,
-    "device": "cuda" if __import__("torch").cuda.is_available() else "cpu",
-    "project": "assets/models",
+    "device": "cuda" if torch.cuda.is_available() else "cpu",
+    "project": str(ML_DIR / "assets" / "models"),
     "name": "pest_yolov8n",
     "patience": 10,
     "save_period": 5,
@@ -23,7 +27,8 @@ CONFIG = {
 
 def create_data_yaml():
     """Generate data.yaml for IP102 dataset structure"""
-    yaml_content = """path: data/ip102
+    data_root = (ML_DIR / "data" / "ip102_yolo").as_posix()
+    yaml_content = f"""path: {data_root}
 train: images/train
 val: images/val
 test: images/test
@@ -59,7 +64,7 @@ def main():
     Path(CONFIG["project"]).mkdir(parents=True, exist_ok=True)
 
     model = YOLO(CONFIG["model"])
-    results = model.train(
+    model.train(
         data=CONFIG["data_yaml"],
         epochs=CONFIG["epochs"],
         imgsz=CONFIG["imgsz"],
@@ -80,7 +85,11 @@ def main():
     if best_pt.exists():
         model = YOLO(str(best_pt))
         model.export(format="onnx", imgsz=CONFIG["imgsz"], opset=17, simplify=True)
-        print(f"Exported ONNX to {best_pt.with_suffix('.onnx')}")
+        exported_onnx = best_pt.with_suffix(".onnx")
+        target_onnx = ML_DIR / "assets" / "models" / "pest_yolov8n.onnx"
+        if exported_onnx.exists():
+            shutil.copy2(exported_onnx, target_onnx)
+        print(f"Exported ONNX to {target_onnx}")
 
 if __name__ == "__main__":
     main()

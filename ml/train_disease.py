@@ -3,19 +3,22 @@ Disease Classifier Training — MobileNetV3 on PlantVillage
 Trains 15 crops × 5 diseases = 75 classes + healthy
 """
 import os
+from pathlib import Path
+
 import torch
 import torch.nn as nn
 import torch.optim as optim
-from torch.utils.data import DataLoader, random_split
-from torchvision import transforms, datasets, models
-from timm import create_model
 import yaml
+from timm import create_model
+from torch.utils.data import DataLoader, Subset
+from torchvision import datasets, transforms
 from tqdm import tqdm
-from pathlib import Path
+
+ML_DIR = Path(__file__).resolve().parent
 
 CONFIG = {
-    "data_dir": "data/plantvillage",
-    "num_classes": 76,  # 15 crops * 5 diseases + 1 healthy per crop
+    "data_dir": str(ML_DIR / "data" / "PlantVillage"),
+    "num_classes": None,  # auto-detected from dataset folders
     "batch_size": 32,
     "epochs": 30,
     "lr": 3e-4,
@@ -24,8 +27,8 @@ CONFIG = {
     "model_name": "mobilenetv3_small_100",
     "pretrained": True,
     "device": "cuda" if torch.cuda.is_available() else "cpu",
-    "save_dir": "assets/models",
-    "class_map_path": "assets/label_maps/disease_classes.yaml"
+    "save_dir": str(ML_DIR / "assets" / "models"),
+    "class_map_path": str(ML_DIR / "assets" / "label_maps" / "disease_classes.yaml"),
 }
 
 def get_transforms(img_size, train=True):
@@ -90,18 +93,23 @@ def main():
     train_tf = get_transforms(cfg["img_size"], train=True)
     val_tf = get_transforms(cfg["img_size"], train=False)
 
-    full_dataset = datasets.ImageFolder(cfg["data_dir"], transform=train_tf)
-    class_names = full_dataset.classes
-    with open(cfg["class_map_path"], "w") as f:
+    full_train_ds = datasets.ImageFolder(cfg["data_dir"], transform=train_tf)
+    full_val_ds = datasets.ImageFolder(cfg["data_dir"], transform=val_tf)
+    class_names = full_train_ds.classes
+    cfg["num_classes"] = len(class_names)
+    with open(cfg["class_map_path"], "w", encoding="utf-8") as f:
         yaml.dump({i: name for i, name in enumerate(class_names)}, f)
 
-    train_size = int(0.8 * len(full_dataset))
-    val_size = len(full_dataset) - train_size
-    train_ds, val_ds = random_split(full_dataset, [train_size, val_size])
-    val_ds.dataset.transform = val_tf
+    total_len = len(full_train_ds)
+    train_size = int(0.8 * total_len)
+    indices = torch.randperm(total_len, generator=torch.Generator().manual_seed(42)).tolist()
+    train_ds = Subset(full_train_ds, indices[:train_size])
+    val_ds = Subset(full_val_ds, indices[train_size:])
 
-    train_loader = DataLoader(train_ds, batch_size=cfg["batch_size"], shuffle=True, num_workers=4, pin_memory=True)
-    val_loader = DataLoader(val_ds, batch_size=cfg["batch_size"], shuffle=False, num_workers=4, pin_memory=True)
+    use_cuda = cfg["device"] == "cuda"
+    num_workers = 0 if os.name == "nt" else 4
+    train_loader = DataLoader(train_ds, batch_size=cfg["batch_size"], shuffle=True, num_workers=num_workers, pin_memory=use_cuda)
+    val_loader = DataLoader(val_ds, batch_size=cfg["batch_size"], shuffle=False, num_workers=num_workers, pin_memory=use_cuda)
 
     model = build_model(cfg["num_classes"], cfg["model_name"], cfg["pretrained"]).to(cfg["device"])
     criterion = nn.CrossEntropyLoss(label_smoothing=0.1)
