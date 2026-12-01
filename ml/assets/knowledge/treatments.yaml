@@ -1,0 +1,108 @@
+# Treatment Knowledge Base — Crop_Disease keys
+# Format: crop_disease: {lang: "advice"}
+# Read by: ml/infer.py TreatmentRAG class, api/main.py process_inference()
+# Effect: Provides localized treatment advice for detected diseases
+# No secrets written
+
+wheat_leaf_rust:
+  en: "Apply propiconazole 25% EC @ 1 ml/L water at first sign. Repeat after 15 days if needed. Avoid late nitrogen."
+  hi: "पहले लक्षण पर प्रोपिकोनाज़ोल 25% EC @ 1 मिली/लीटर पानी छिड़कें। 15 दिन बाद दोहराएं। देर से नाइट्रोजन न दें।"
+  bn: "প্রথম লক্ষণে প্রোপিকোনাজোল ২৫% ইসি @ ১ মিলি/লিটার পানি ছিড়কুন। ১৫ দিন পর আবার করুন। বিলম্বে নাইট্রোজেন দেবেন না।"
+
+wheat_stripe_rust:
+  en: "Spray tebuconazole 25.9% EC @ 0.5 ml/L immediately. Resistant varieties best long-term fix."
+  hi: "तुरंत टेबुकोनाज़ोल 25.9% EC @ 0.5 मिली/लीटर छिड़कें। प्रतिरोधी किस्में दीर्घकालिक समाधान।"
+
+wheat_powdery_mildew:
+  en: "Sulfur 80% WP @ 2.5 g/L or triadimefon 25% WP @ 0.5 g/L. Improve air circulation."
+  hi: "सल्फर 80% WP @ 2.5 ग्राम/लीटर या ट्राइडाइमेफॉन 25% WP @ 0.5 ग्राम/लीटर। हवा का संचार बढ़ाएं।"
+
+rice_blast:
+  en: "Tricyclazole 75% WP @ 0.6 g/L at leaf blast stage. For neck blast: spray at 50% flowering. Drain field if possible."
+  hi: "पत्ती ब्लास्ट अवस्था में ट्राइसाइक्लाजोल 75% WP @ 0.6 ग्राम/लीटर। गर्दन ब्लास्ट के लिए: 50% फूल आने पर छिड़कें। खेत सुखाएं।"
+
+rice_bacterial_blight:
+  en: "No chemical cure. Use resistant varieties. Copper hydroxide 77% WP @ 2 g/L may reduce spread. Avoid excess nitrogen."
+  hi: "कोई रासायनिक इलाज नहीं। प्रतिरोधी किस्में लगाएं। कॉपर हाइड्रॉक्साइड 77% WP @ 2 ग्राम/लीटर फैलाव कम कर सकता है। अधिक नाइट्रोजन न दें।"
+
+rice_brown_spot:
+  en: "Mancozeb 75% WP @ 2.5 g/L or propiconazole 25% EC @ 1 ml/L. Balance nutrients — Si and K reduce severity."
+  hi: "मैंकोजेब 75% WP @ 2.5 ग्राम/लीटर या प्रोपिकोनाज़ोल 25% EC @ 1 मिली/लीटर। पोषक तत्व संतुलित करें — Si और K गंभीरता कम करते हैं।"
+
+maize_northern_leaf_blight:
+  en: "Azoxystrobin 23% SC @ 0.5 ml/L or tebuconazole 25.9% EC @ 0.5 ml/L at first lesion. Resistant hybrids essential."
+  hi: "पहले घाव पर एज़ॉक्सीस्ट्रोबिन 23% SC @ 0.5 मिली/लीटर या टेबुकोनाज़ोल 25.9% EC @ 0.5 मिली/लीटर। प्रतिरोधी संकर जरूरी।"
+
+maize_common_rust:
+  en: "Pyraclostrobin 20% WG @ 0.5 g/L or propiconazole 25% EC @ 1 ml/L. Early planting avoids peak pressure."
+  hi: "पाइराक्लोस्ट्रोबिन 20% WG @ 0.5 ग्राम/लीटर या प्रोपिकोनाज़ोल 25% EC @ 1 मिली/लीटर। जल्दी बुआई करें।"
+
+cotton_leaf_curl:
+  en: "Vector (whitefly) control critical. Imidacloprid 17.8% SL @ 0.3 ml/L + remove infected plants. Resistant varieties only long-term fix."
+  hi: "सफेद मक्खी नियंत्रण जरूरी। इमिडाक्लोप्रिड 17.8% SL @ 0.3 मिली/लीटर + संक्रमित पौधे हटाएं। केवल प्रतिरोधी किस्में दीर्घकालिक समाधान।"
+
+cotton_bollworm:
+  en: "Emamectin benzoate 5% SG @ 0.4 g/L or chlorantraniliprole 18.5% SC @ 0.3 ml/L. Spray at egg hatch. Pheromone traps for monitoring."
+  hi: "इमामेक्टिन बेंजोएट 5% SG @ 0.4 ग्राम/लीटर या क्लोरएंट्रानिलिप्रोल 18.5% SC @ 0.3 मिली/लीटर। अंडे फूटने पर छिड़कें। फेरोमोन ट्रैप लगाएं।"
+
+tomato_early_blight:
+  en: "Mancozeb 75% WP @ 2.5 g/L weekly. Rotate with difenoconazole 25% EC @ 0.5 ml/L. Stake plants, mulch, avoid overhead irrigation."
+  hi: "मैंकोजेब 75% WP @ 2.5 ग्राम/लीटर साप्ताहिक। डिफेनोकोनाज़ोल 25% EC @ 0.5 मिली/लीटर से बदलें। पौधे बांधें, मल्च करें, ऊपर से सिंचाई न करें।"
+
+tomato_late_blight:
+  en: "Cymoxanil 8% + Mancozeb 64% WP @ 2.5 g/L preventive. For outbreak: mandipropamid 23.4% SC @ 0.8 ml/L. Destroy volunteers."
+  hi: "साइमॉक्सानिल 8% + मैंकोजेब 64% WP @ 2.5 ग्राम/लीटर रोकथाम। प्रकोप के लिए: मैंडिप्रोपामाइड 23.4% SC @ 0.8 मिली/लीटर। स्वयं उगे पौधे नष्ट करें।"
+
+tomato_tomato_yellow_leaf_curl:
+  en: "Whitefly control: thiamethoxam 25% WG @ 0.2 g/L or cyantraniliprole 10% OD @ 0.6 ml/L. Reflective mulch. Resistant varieties."
+  hi: "सफेद मक्खी नियंत्रण: थायमेथोक्सम 25% WG @ 0.2 ग्राम/लीटर या सायनट्रानिलिप्रोल 10% OD @ 0.6 मिली/लीटर। परावर्तक मल्च। प्रतिरोधी किस्में।"
+
+potato_late_blight:
+  en: "Mancozeb 75% WP @ 2.5 g/L weekly preventive. Curative: cymoxanil 8% + mancozeb 64% WP @ 2.5 g/L or fluazinam 40% SC @ 0.5 ml/L."
+  hi: "मैंकोजेब 75% WP @ 2.5 ग्राम/लीटर साप्ताहिक रोकथाम। उपचार: साइमॉक्सानिल 8% + मैंकोजेब 64% WP @ 2.5 ग्राम/लीटर या फ्लूआज़िनम 40% SC @ 0.5 मिली/लीटर।"
+
+onion_purple_blotch:
+  en: "Mancozeb 75% WP @ 2.5 g/L or tebuconazole 25.9% EC @ 0.5 ml/L every 10-12 days. Avoid dense planting, improve drainage."
+  hi: "मैंकोजेब 75% WP @ 2.5 ग्राम/लीटर या टेबुकोनाज़ोल 25.9% EC @ 0.5 मिली/लीटर हर 10-12 दिन। घनी बुआई न करें, जल निकासी सुधारें।"
+
+chili_anthracnose:
+  en: "Carbendazim 50% WP @ 1 g/L or azoxystrobin 23% SC @ 0.5 ml/L at fruit set. Remove infected fruits. Avoid overhead watering."
+  hi: "फल लगने पर कार्बेंडाजिम 50% WP @ 1 ग्राम/लीटर या एज़ॉक्सीस्ट्रोबिन 23% SC @ 0.5 मिली/लीटर। संक्रमित फल हटाएं। ऊपर से पानी न दें।"
+
+soybean_rust:
+  en: "Tebuconazole 25.9% EC @ 0.5 ml/L or azoxystrobin 23% SC @ 0.5 ml/L at first pustule. Early maturity varieties escape."
+  hi: "पहले पुस्ट्यूल पर टेबुकोनाज़ोल 25.9% EC @ 0.5 मिली/लीटर या एज़ॉक्सीस्ट्रोबिन 23% SC @ 0.5 मिली/लीटर। जल्दी पकने वाली किस्में बचाती हैं।"
+
+groundnut_leaf_spot:
+  en: "Chlorothalonil 75% WP @ 2 g/L or tebuconazole 25.9% EC @ 0.5 ml/L at 30 DAS. Rotate crops, avoid monoculture."
+  hi: "30 DAS पर क्लोरोथैलोनिल 75% WP @ 2 ग्राम/लीटर या टेबुकोनाज़ोल 25.9% EC @ 0.5 मिली/लीटर। फसल चक्र अपनाएं, एकफसली न करें।"
+
+sugarcane_red_rot:
+  en: "No cure. Plant healthy setts (3-bud, treated with carbendazim 0.1%). Rogue out infected clumps. Avoid ratoon in infected fields."
+  hi: "कोई इलाज नहीं। स्वस्थ सेट्ट लगाएं (3-कली, कार्बेंडाजिम 0.1% से उपचारित)। संक्रमित झुंड उखाड़ें। संक्रमित खेत में रैटून न लें।"
+
+banana_panama_wilt:
+  en: "No cure. Use tissue-culture plantlets. Flood fallow 6 months. Resistant varieties (Cavendish subgroups). Quarantine new fields."
+  hi: "कोई इलाज नहीं। टिश्यू-कल्चर पौधे लगाएं। 6 महीने जल भराव। प्रतिरोधी किस्में (कैवेंडिश उपसमूह)। नए खेत क्वारंटीन करें।"
+
+mango_anthracnose:
+  en: "Copper oxychloride 50% WP @ 3 g/L at flower emergence + fruit set. Post-harvest: hot water dip 52°C 5 min. Prune for air flow."
+  hi: "फूल आने और फल लगने पर कॉपर ऑक्सीक्लोराइड 50% WP @ 3 ग्राम/लीटर। कटाई के बाद: गर्म पानी 52°C 5 मिनट। हवा के लिए छंटाई करें।"
+
+citrus_canker:
+  en: "Copper hydroxide 77% WP @ 2 g/L monthly during flush. Prune infected twigs. Windbreaks reduce spread. Resistant rootstocks."
+  hi: "नई पत्तियों पर मासिक कॉपर हाइड्रॉक्साइड 77% WP @ 2 ग्राम/लीटर। संक्रमित टहनियाँ काटें। विंडब्रेक लगाएं। प्रतिरोधी रूटस्टॉक।"
+
+grape_downy_mildew:
+  en: "Mancozeb 75% WP @ 2.5 g/L preventive. Curative: cymoxanil 8% + mancozeb 64% WP @ 2.5 g/L or mandipropamid 23.4% SC @ 0.8 ml/L."
+  hi: "मैंकोजेब 75% WP @ 2.5 ग्राम/लीटर रोकथाम। उपचार: साइमॉक्सानिल 8% + मैंकोजेब 64% WP @ 2.5 ग्राम/लीटर या मैंडिप्रोपामाइड 23.4% SC @ 0.8 मिली/लीटर।"
+
+default:
+  en: "Consult local Krishi Vigyan Kendra or extension officer for region-specific advice. Send photo to nearest agricultural university."
+  hi: "स्थानीय कृषि विज्ञान केंद्र या प्रसार अधिकारी से क्षेत्र-विशेष सलाह लें। निकटतम कृषि विश्वविद्यालय को फोटो भेजें।"
+  bn: "স্থানীয় কৃষি বিজ্ঞান কেন্দ্র বা সম্প্রসারণ কর্মকর্তা থেকে অঞ্চল-নির্দিষ্ট পরামর্শ নিন। নিকটতম কৃষি বিশ্ববিদ্যালয়ে ছবি পাঠান।"
+  ta: "உங்கள் பகுதிக்கு ஏற்ப ஆலோசனை জন্য paikـ் கிருஷி விஞ்ஞான மையம் அல்லது விஸ்தாரிச் அதிகாரியை அணுகவும்। அருகிலுள்ள விவசாய பல்கலைக்கழகத்திற்கு புகைப்படம் அனுப்பவும்।"
+  te: "ప్రాంతీయ సలహా కోసం స్థానిక కృషి విజ్ఞాన కేద్రं లేదా విస్తరణ అధికారిని సంప్రదించండి। గుర్తించిన వ్యవసాయ విశ్వవిద్యాలయానికి ఫోటోను పంపండి।"
+  mr: "स्थानिक कृषी विज्ञान केंद्र किंवा विस्तार अधिकारी यांच्याकडून भाग-निहाय सल्ला घ्या। जवळील कृषी विद्यापीठला फोटो पाठवा।"
+  kn: "ಪ್ರಾದೇಶಿಕ ಸಲಹೆಗಾಗಿ ಸ್ಥಳೀಯ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ ಅಥವಾ ಪ್ರಸಾರ ಅಧಿಕಾರಿನ್ನು ಸಂಪರ್ಕಿಸಿ। ನೇರೆಯ ಕೃಷಿ ವಿಶ್ವವಿದ್ಯಾಲಯಕ್ಕೆ ಫೋಟೋ ಪಠಿಸಿ।"
+  gu: "સ્થાનિક કૃષી વિજ્ઞાન કેન્દ્ર અથવા પ્રસાર અધિકારીથી વિસ્તાર-વિશેષ સલામ લો। નજીકના કૃષી વિશ્વવિદ્યાલયને ફોટો મોકલો।"

@@ -1,0 +1,17 @@
+# Python / virtualenvs
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+web/node_modules/
+web/dist/
+
+# Datasets & archives (too large for Git)
+data/
+ml/data/
+*.zip
+
+# Secrets
+api/.env
