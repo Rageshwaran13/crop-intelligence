@@ -138,7 +138,7 @@ Farmer sends crop photo (WhatsApp/USSD)
 | Link | Status |
 |------|--------|
 | Live Web Demo | 🔗 `https://crop-intelligence.demo.render.app` (after deploy) |
-| GitHub Repository | 🔗 `https://github.com/yourusername/crop-intelligence` |
+| GitHub Repository | 🔗 `https://github.com/Rageshwaran13/crop-intelligence` |
 | WhatsApp Sandbox | 🔗 `Send "HELP" to +1 415 523 8886` (Twilio sandbox) |
 | USSD Simulator | 🔗 `https://simulator.africastalking.com` (Africa's Talking) |
 | Video Walkthrough | 🔗 `https://youtube.com/...` (3-min demo) |
@@ -198,13 +198,13 @@ Farmer sends crop photo (WhatsApp/USSD)
 
 ```bash
 # 1. Clone & install
-git clone https://github.com/yourusername/crop-intelligence
+git clone https://github.com/Rageshwaran13/crop-intelligence
 cd crop-intelligence
 
 # 2. Start API (terminal 1)
-cd api && pip install -r requirements.txt
-cp .env.example .env  # Add Twilio creds for WhatsApp
-uvicorn main:app --reload
+pip install -r api/requirements.txt
+cp api/.env.example api/.env  # Add Twilio creds for WhatsApp
+uvicorn api.main:app --reload
 
 # 3. Start Web Demo (terminal 2)
 cd web && npm install && npm run dev

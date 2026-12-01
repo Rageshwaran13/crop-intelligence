@@ -3,9 +3,9 @@ Download Piper TTS models for 8 Indic languages + English
 Run: python ml/download_tts.py
 Models from: https://github.com/rhasspy/piper/releases
 """
-import os
-import requests
 from pathlib import Path
+
+import requests
 from tqdm import tqdm
 
 TTS_DIR = Path("assets/tts")

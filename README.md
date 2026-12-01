@@ -62,7 +62,7 @@ crop-intelligence/
 ## Quick Start
 ```bash
 # API server
-cd api && pip install -r requirements.txt && uvicorn main:app --reload
+pip install -r api/requirements.txt && uvicorn api.main:app --reload
 
 # ML inference test
 cd ml && python infer.py --image test.jpg --crop wheat --lang hi

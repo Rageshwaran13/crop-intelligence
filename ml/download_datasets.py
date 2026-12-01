@@ -10,10 +10,10 @@ If all fail, download manually from:
 - PlantVillage: https://www.kaggle.com/datasets/emmarex/plantdisease or https://github.com/spMohanty/PlantVillage-Dataset
 - IP102: https://github.com/xiaozhiwen/IP102-Dataset/releases
 """
-import os
 import zipfile
-import requests
 from pathlib import Path
+
+import requests
 from tqdm import tqdm
 
 DATA_DIR = Path("data")
