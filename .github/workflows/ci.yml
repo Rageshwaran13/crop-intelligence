@@ -79,11 +79,11 @@ jobs:
       - name: Start stack
         run: |
           cp -n api/.env.example api/.env || true
-          docker-compose up -d
+          docker compose up -d
       - name: Health checks
         run: |
           sleep 15
           curl -f http://localhost:8000/health
           curl -f http://localhost:3000
       - name: Shutdown
-        run: docker-compose down
+        run: docker compose down
